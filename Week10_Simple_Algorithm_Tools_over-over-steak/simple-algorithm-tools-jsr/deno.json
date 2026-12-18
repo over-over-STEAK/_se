@@ -1,0 +1,19 @@
+{
+  "name": "@over-over-steak/simple-algorithm-tools",
+  "version": "1.0.1",
+  "exports": "./mod.ts",
+  "license": "MIT",
+  "tasks": {
+    "demo": "deno run examples/demo.ts",
+    "test": "deno test tests/"
+  },
+  "publish": {
+    "include": [
+      "mod.ts",
+      "src/",
+      "README.md",
+      "LICENSE",
+      "deno.json"
+    ]
+  }
+}

@@ -1,0 +1,68 @@
+New scope: @over-over-steak/simple-algorithm-tools@1.0.0
+Node version: v24.24.0
+PASS bubbleSort []
+PASS bubbleSort [1]
+PASS bubbleSort [3,2,1]
+PASS bubbleSort [2,2,1]
+PASS bubbleSort [-3,5,0]
+PASS bubbleSort [1,2,3]
+PASS selectionSort []
+PASS selectionSort [1]
+PASS selectionSort [3,2,1]
+PASS selectionSort [2,2,1]
+PASS selectionSort [-3,5,0]
+PASS selectionSort [1,2,3]
+PASS insertionSort []
+PASS insertionSort [1]
+PASS insertionSort [3,2,1]
+PASS insertionSort [2,2,1]
+PASS insertionSort [-3,5,0]
+PASS insertionSort [1,2,3]
+PASS mergeSort []
+PASS mergeSort [1]
+PASS mergeSort [3,2,1]
+PASS mergeSort [2,2,1]
+PASS mergeSort [-3,5,0]
+PASS mergeSort [1,2,3]
+PASS quickSort []
+PASS quickSort [1]
+PASS quickSort [3,2,1]
+PASS quickSort [2,2,1]
+PASS quickSort [-3,5,0]
+PASS quickSort [1,2,3]
+PASS linear
+PASS linear absent
+PASS binary duplicates
+PASS binary absent
+PASS dfs
+PASS bfs
+PASS astar
+PASS astar unreachable
+PASS dijkstra
+PASS dijkstra unreachable
+PASS bellmanFord
+PASS bellmanFord unreachable
+PASS maze
+PASS blocked
+PASS knapsack
+PASS hill
+PASS annealing
+PASS tsp
+PASS time
+PASS memory
+PASS compare
+PASS text
+Total: 52 passed, 0 failed
+Sorting: [ 11, 12, 22, 25, 64 ]
+Search: 1
+Graph: [ 3, [ 'A', 'C', 'B' ] ]
+S*#
+#*.
+.*E
+TSP: [ [ 0, 2, 1, 3 ], 4 ]
+Benchmark: {
+  bubble: { seconds: 0.000004576999999997611, heapDeltaBytes: null },
+  quick: { seconds: 0.00000215400000000443, heapDeltaBytes: null }
+}
+
+Native Deno test / JSR dry-run / new public import: not executed (Deno not installed; new package publication pending).
