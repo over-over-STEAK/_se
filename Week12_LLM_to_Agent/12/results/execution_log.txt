@@ -1,0 +1,113 @@
+===== 01_llm_api.py =====
+{'role': 'assistant', 'content': '離線示範：LLM 依據輸入上下文產生回應。'}
+===== 02_chatbot.py =====
+{'role': 'assistant', 'content': '你的名字是 AgentStudent'}
+===== 03_structured_output.py =====
+{'topic': 'LLM', 'level': 'beginner'}
+===== 04_tool_calling.py =====
+{'id': 'call_1', 'type': 'function', 'function': {'name': 'calculator', 'arguments': '{"expression": "8 * 7"}'}} {'ok': True, 'result': 56}
+===== 05_tool_loop.py =====
+{'status': 'completed', 'answer': '工具結果：{"ok": true, "result": 70}', 'trace': [{'step': 1, 'tool': 'calculator', 'arguments': '{"expression": "(8+2)*7"}', 'result': {'ok': True, 'result': 70}}], 'steps': 2}
+{'status': 'completed', 'answer': '工具結果：{"ok": false, "error": "division by zero"}', 'trace': [{'step': 1, 'tool': 'calculator', 'arguments': '{"expression": "1/0"}', 'result': {'ok': False, 'error': 'division by zero'}}], 'steps': 2}
+{'status': 'max_steps', 'answer': '已達最大步數，工具結果見 trace', 'trace': [{'step': 1, 'tool': 'calculator', 'arguments': '{"expression": "2+3"}', 'result': {'ok': True, 'result': 5}}], 'steps': 1}
+===== 06_memory.py =====
+{'role': 'assistant', 'content': '你的名字是 AgentStudent'}
+===== 07_rag.py =====
+[
+  {
+    "source": "gps.md",
+    "text": "# GPS 與光流（教學摘要）\nGPS/GNSS 提供衛星定位資訊；光流利用相鄰影像變化估計相對地面運動。光流效果與地面紋理、光照、距離量測等條件相關。兩者不是相同感測器。\n參考：https://docs.px4.io/main/en/sensor/"
+  }
+]
+{'status': 'completed', 'answer': '工具結果：{"ok": true, "result": [{"source": "agent.md", "text": "# Agent 安全與知識查詢\\n此專案只讀取本地文件，沒有飛控指令、解鎖或馬達控制功能。檢索結果可能不完整，需保留來源並說明限制。"}, {"source": "gps.md", "text": "# GPS 與光流（教學摘要）\\nGPS/GNSS 提供衛星定位資訊；光流利用相鄰影像變化估計相對地面運動。光流效果與地面紋理、光照、距離量測等條件相關。兩者不是相同感測器。\\n參考：https://docs.px4.io/main/en/sensor/"}]}', 'trace': [{'step': 1, 'tool': 'search_knowledge', 'arguments': '{"query": "查詢 GPS 光流知識"}', 'result': {'ok': True, 'result': [{'source': 'agent.md', 'text': '# Agent 安全與知識查詢\n此專案只讀取本地文件，沒有飛控指令、解鎖或馬達控制功能。檢索結果可能不完整，需保留來源並說明限制。'}, {'source': 'gps.md', 'text': '# GPS 與光流（教學摘要）\nGPS/GNSS 提供衛星定位資訊；光流利用相鄰影像變化估計相對地面運動。光流效果與地面紋理、光照、距離量測等條件相關。兩者不是相同感測器。\n參考：https://docs.px4.io/main/en/sensor/'}]}}], 'steps': 2}
+===== 08_react_agent.py =====
+{
+  "status": "completed",
+  "answer": "工具結果：{\"ok\": true, \"result\": [{\"source\": \"agent.md\", \"text\": \"# Agent 安全與知識查詢\\n此專案只讀取本地文件，沒有飛控指令、解鎖或馬達控制功能。檢索結果可能不完整，需保留來源並說明限制。\"}, {\"source\": \"pixhawk.md\", \"text\": \"# Pixhawk 知識筆記（教學摘要）\\nPixhawk 是飛控硬體家族。飛控接收感測器資料，執行姿態與位置估計、控制迴路等任務。不同板型的接頭與功能以原廠文件為準。\\n參考：https://docs.px4.io/main/en/flight_controller/\"}]}",
+  "trace": [
+    {
+      "step": 1,
+      "tool": "search_knowledge",
+      "arguments": "{\"query\": \"查詢 Pixhawk 知識\"}",
+      "result": {
+        "ok": true,
+        "result": [
+          {
+            "source": "agent.md",
+            "text": "# Agent 安全與知識查詢\n此專案只讀取本地文件，沒有飛控指令、解鎖或馬達控制功能。檢索結果可能不完整，需保留來源並說明限制。"
+          },
+          {
+            "source": "pixhawk.md",
+            "text": "# Pixhawk 知識筆記（教學摘要）\nPixhawk 是飛控硬體家族。飛控接收感測器資料，執行姿態與位置估計、控制迴路等任務。不同板型的接頭與功能以原廠文件為準。\n參考：https://docs.px4.io/main/en/flight_controller/"
+          }
+        ]
+      }
+    }
+  ],
+  "steps": 2
+}
+===== 09_planning.py =====
+1. 查詢本地文件
+2. 核對來源
+3. 彙整回答
+===== 10_reflection.py =====
+原回答： 工具結果：{"ok": true, "result": [{"source": "agent.md", "text": "# Agent 安全與知識查詢\n此專案只讀取本地文件，沒有飛控指令、解鎖或馬達控制功能。檢索結果可能不完整，需保留來源並說明限制。"}, {"source": "pixhawk.md", "text": "# Pixhawk 知識筆記（教學摘要）\nPixhawk 是飛控硬體家族。飛控接收感測器資料，執行姿態與位置估計、控制迴路等任務。不同板型的接頭與功能以原廠文件為準。\n參考：https://docs.px4.io/main/en/flight_controller/"}]}
+評估： 檢查建議：確認是否包含來源；資料不足時標示。
+修正版示範： 工具結果：{"ok": true, "result": [{"source": "agent.md", "text": "# Agent 安全與知識查詢\n此專案只讀取本地文件，沒有飛控指令、解鎖或馬達控制功能。檢索結果可能不完整，需保留來源並說明限制。"}, {"source": "pixhawk.md", "text": "# Pixhawk 知識筆記（教學摘要）\nPixhawk 是飛控硬體家族。飛控接收感測器資料，執行姿態與位置估計、控制迴路等任務。不同板型的接頭與功能以原廠文件為準。\n參考：https://docs.px4.io/main/en/flight_controller/"}]}
+限制：本回答僅根據本地教學資料。
+===== 11_multi_agent.py =====
+{
+  "planner": "1. 查詢本地文件\n2. 核對來源\n3. 彙整回答",
+  "worker": {
+    "status": "completed",
+    "answer": "工具結果：{\"ok\": true, \"result\": [{\"source\": \"agent.md\", \"text\": \"# Agent 安全與知識查詢\\n此專案只讀取本地文件，沒有飛控指令、解鎖或馬達控制功能。檢索結果可能不完整，需保留來源並說明限制。\"}, {\"source\": \"pixhawk.md\", \"text\": \"# Pixhawk 知識筆記（教學摘要）\\nPixhawk 是飛控硬體家族。飛控接收感測器資料，執行姿態與位置估計、控制迴路等任務。不同板型的接頭與功能以原廠文件為準。\\n參考：https://docs.px4.io/main/en/flight_controller/\"}]}",
+    "trace": [
+      {
+        "step": 1,
+        "tool": "search_knowledge",
+        "arguments": "{\"query\": \"查詢 Pixhawk GPS 知識\"}",
+        "result": {
+          "ok": true,
+          "result": [
+            {
+              "source": "agent.md",
+              "text": "# Agent 安全與知識查詢\n此專案只讀取本地文件，沒有飛控指令、解鎖或馬達控制功能。檢索結果可能不完整，需保留來源並說明限制。"
+            },
+            {
+              "source": "pixhawk.md",
+              "text": "# Pixhawk 知識筆記（教學摘要）\nPixhawk 是飛控硬體家族。飛控接收感測器資料，執行姿態與位置估計、控制迴路等任務。不同板型的接頭與功能以原廠文件為準。\n參考：https://docs.px4.io/main/en/flight_controller/"
+            }
+          ]
+        }
+      }
+    ],
+    "steps": 2
+  },
+  "reviewer": "檢查建議：確認是否包含來源；資料不足時標示。"
+}
+===== 12_complete_agent.py =====
+{
+  "status": "completed",
+  "answer": "工具結果：{\"ok\": true, \"result\": [{\"source\": \"agent.md\", \"text\": \"# Agent 安全與知識查詢\\n此專案只讀取本地文件，沒有飛控指令、解鎖或馬達控制功能。檢索結果可能不完整，需保留來源並說明限制。\"}, {\"source\": \"gps.md\", \"text\": \"# GPS 與光流（教學摘要）\\nGPS/GNSS 提供衛星定位資訊；光流利用相鄰影像變化估計相對地面運動。光流效果與地面紋理、光照、距離量測等條件相關。兩者不是相同感測器。\\n參考：https://docs.px4.io/main/en/sensor/\"}]}",
+  "trace": [
+    {
+      "step": 1,
+      "tool": "search_knowledge",
+      "arguments": "{\"query\": \"查詢 Pixhawk GPS 與光流知識\"}",
+      "result": {
+        "ok": true,
+        "result": [
+          {
+            "source": "agent.md",
+            "text": "# Agent 安全與知識查詢\n此專案只讀取本地文件，沒有飛控指令、解鎖或馬達控制功能。檢索結果可能不完整，需保留來源並說明限制。"
+          },
+          {
+            "source": "gps.md",
+            "text": "# GPS 與光流（教學摘要）\nGPS/GNSS 提供衛星定位資訊；光流利用相鄰影像變化估計相對地面運動。光流效果與地面紋理、光照、距離量測等條件相關。兩者不是相同感測器。\n參考：https://docs.px4.io/main/en/sensor/"
+          }
+        ]
+      }
+    }
+  ],
+  "steps": 2
+}

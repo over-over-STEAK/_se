@@ -1,0 +1,22 @@
+test_app_callback (test_agent.AgentTests.test_app_callback) ... ok
+test_bad_arguments (test_agent.AgentTests.test_bad_arguments) ... ok
+test_block_code (test_agent.AgentTests.test_block_code) ... ok
+test_calculation (test_agent.AgentTests.test_calculation) ... ok
+test_direct_response (test_agent.AgentTests.test_direct_response) ... ok
+test_divide_zero (test_agent.AgentTests.test_divide_zero) ... ok
+test_empty_input (test_agent.AgentTests.test_empty_input) ... ok
+test_invalid_steps (test_agent.AgentTests.test_invalid_steps) ... ok
+test_malformed_json (test_agent.AgentTests.test_malformed_json) ... ok
+test_max_steps (test_agent.AgentTests.test_max_steps) ... ok
+test_memory (test_agent.AgentTests.test_memory) ... ok
+test_multi_agent (test_agent.AgentTests.test_multi_agent) ... ok
+test_rag_tool (test_agent.AgentTests.test_rag_tool) ... ok
+test_repeat_guard (test_agent.AgentTests.test_repeat_guard) ... ok
+test_retrieval (test_agent.AgentTests.test_retrieval) ... ok
+test_tool_loop (test_agent.AgentTests.test_tool_loop) ... ok
+test_unknown_tool (test_agent.AgentTests.test_unknown_tool) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.003s
+
+OK

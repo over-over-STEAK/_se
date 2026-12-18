@@ -1,0 +1,5 @@
+Gradio version: 6.34.0
+Local server: http://127.0.0.1:7865/
+Result: ('工具結果：{"ok": true, "result": 7}', '{\n  "status": "completed",\n  "answer": "工具結果：{\\"ok\\": true, \\"result\\": 7}",\n  "trace": [\n    {\n      "step": 1,\n      "tool": "calculator",\n      "arguments": "{\\"expression\\": \\"3+4\\"}",\n      "result": {\n        "ok": true,\n        "result": 7\n      }\n    }\n  ],\n  "steps": 2\n}')
+PASS: Gradio HTTP callback
+Closing server running on port: 7865
